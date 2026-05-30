@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cabinet+Grotesk:wght@400;500;700;800;900&display=swap');
+
+:root {
+  --bg: #080b14;
+  --bg-card: #0d1117;
+  --bg-elevated: #111827;
+  --bg-hover: #1a2236;
+  --border: rgba(255,255,255,0.07);
+  --border-bright: rgba(255,255,255,0.12);
+  --text: #f0f4ff;
+  --text-muted: #5a6480;
+  --text-dim: #8892aa;
+
+  /* Vibrant colors */
+  --todo: #818cf8;
+  --todo-glow: rgba(129,140,248,0.3);
+  --todo-bg: rgba(129,140,248,0.08);
+  --todo-border: rgba(129,140,248,0.25);
+
+  --progress: #fb923c;
+  --progress-glow: rgba(251,146,60,0.3);
+  --progress-bg: rgba(251,146,60,0.08);
+  --progress-border: rgba(251,146,60,0.25);
+
+  --done: #34d399;
+  --done-glow: rgba(52,211,153,0.3);
+  --done-bg: rgba(52,211,153,0.08);
+  --done-border: rgba(52,211,153,0.25);
+
+  --accent: #818cf8;
+  --accent2: #c084fc;
+  --danger: #f87171;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 8px 40px rgba(0,0,0,0.6);
+  --shadow-glow: 0 0 40px rgba(129,140,248,0.15);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(ellipse 80vw 60vh at 50% -20%, rgba(129,140,248,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 40vw 40vh at 90% 80%, rgba(192,132,252,0.05) 0%, transparent 50%);
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Cabinet Grotesk', 'Plus Jakarta Sans', sans-serif;
+}
+
+a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--accent2); }
+
+input, textarea, select {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  background: rgba(255,255,255,0.03);
+  border: 1.5px solid var(--border-bright);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 11px 16px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent);
+  background: rgba(129,140,248,0.05);
+  box-shadow: 0 0 0 3px rgba(129,140,248,0.1);
+}
+input::placeholder, textarea::placeholder { color: var(--text-muted); }
+select option { background: #1a2236; color: var(--text); }
+
+button { cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif; border: none; outline: none; }
+
+.full-loader {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.spinner {
+  width: 40px; height: 40px;
+  border: 3px solid rgba(129,140,248,0.15);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s cubic-bezier(0.6,0.2,0.4,0.8) infinite;
+  box-shadow: 0 0 20px rgba(129,140,248,0.2);
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.form-error, .alert-error {
+  background: rgba(248,113,113,0.08);
+  border: 1px solid rgba(248,113,113,0.25);
+  color: #fca5a5;
+  padding: 11px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.form-error::before, .alert-error::before { content: '⚠'; font-size: 0.9rem; }
+
+/* ── Navbar ── */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 36px;
+  height: 64px;
+  background: rgba(13,17,23,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  font-size: 1.5rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  filter: drop-shadow(0 0 8px rgba(129,140,248,0.4));
+}
+
+.brand-name {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 900;
+  font-size: 1.25rem;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, #f0f4ff 0%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.user-greeting {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+.user-greeting strong {
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+.btn-logout {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 7px 18px;
+  border-radius: 20px;
+  border: 1.5px solid var(--border-bright);
+  background: transparent;
+  color: var(--text-muted);
+  transition: all 0.2s;
+  letter-spacing: 0.01em;
+}
+.btn-logout:hover {
+  border-color: rgba(248,113,113,0.4);
+  color: var(--danger);
+  background: rgba(248,113,113,0.06);
+}
